@@ -62,24 +62,7 @@ extension PlaylistDetailViewController {
     }
 
     func downloadSongs(_ entries: [PlaylistEntry]) async {
-        let apiClient = environment.apiClient
-        let apiBaseURL = apiClient.baseURL
-        let requests = await withTaskGroup(of: SongDownloadRequest.self) { group in
-            for entry in entries {
-                group.addTask {
-                    let albumID = await self.resolvedAlbumID(for: entry, apiClient: apiClient)
-                    return entry.downloadRequest(
-                        albumID: albumID ?? "unknown",
-                        apiBaseURL: apiBaseURL,
-                    )
-                }
-            }
-            var results: [SongDownloadRequest] = []
-            for await request in group {
-                results.append(request)
-            }
-            return results
-        }
+        let requests = await SongDownloadRequests.playlist(entries, apiClient: environment.apiClient)
 
         guard !requests.isEmpty else {
             AppLog.warning(self, "downloadSongs no requests to submit playlistID=\(playlistID)")
@@ -149,16 +132,6 @@ extension PlaylistDetailViewController {
     /// The resolver prefers the library's album for a downloaded song.
     func openAlbum(for entry: PlaylistEntry) {
         menus.navigator.open(.album(AlbumReference(entry: entry)))
-    }
-
-    func resolvedAlbumID(for entry: PlaylistEntry, apiClient: APIClient) async -> String? {
-        if let albumID = entry.albumID, albumID.isKnownAlbumID {
-            return albumID
-        }
-        guard let resolved = try? await apiClient.song(id: entry.trackID) else {
-            return entry.albumID
-        }
-        return resolved.relationships?.albums?.data.first?.id.nilIfEmpty
     }
 
     func generatedCoverImage(for playlist: Playlist, sideLength: CGFloat, shuffled: Bool = false) async -> UIImage? {
