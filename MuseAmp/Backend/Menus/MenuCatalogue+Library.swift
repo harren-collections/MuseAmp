@@ -66,6 +66,7 @@ extension MenuCatalogue {
             group: .library,
             title: MenuAction.fixed(String(localized: "New Playlist…")),
             symbol: MenuAction.fixed("plus"),
+            key: .command("n"),
             readsListSongs: true,
             availability: { _, _ in .shown },
             perform: { invocation in

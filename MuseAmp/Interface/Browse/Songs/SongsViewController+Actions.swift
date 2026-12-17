@@ -17,6 +17,11 @@ extension SongsViewController {
         selectedTracks().map { $0.playbackTrack(paths: environment.paths).playlistEntry }
     }
 
+    /// Edit › Delete on the menu bar and ⌫ in Select mode.
+    override func deleteSelectionForMenuCommand() {
+        deleteSelectedTapped()
+    }
+
     func deleteSelectedTapped() {
         let tracks = selectedTracks()
         guard !tracks.isEmpty else { return }

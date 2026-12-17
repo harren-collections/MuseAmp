@@ -21,6 +21,11 @@ extension SongLibraryViewController {
         )
     }
 
+    /// Edit › Delete on the menu bar and ⌫ in Select mode.
+    override func deleteSelectionForMenuCommand() {
+        deleteSelectedTapped()
+    }
+
     func deleteSelectedTapped() {
         let albumsToDelete = selectedAlbums()
         guard !albumsToDelete.isEmpty else { return }

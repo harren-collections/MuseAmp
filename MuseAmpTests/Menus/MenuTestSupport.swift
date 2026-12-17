@@ -294,6 +294,34 @@ final class RecordingMenuPerformer: MenuPerforming {
     func deletePlaylist(_ id: UUID) {
         record("deletePlaylist \(id.uuidString)")
     }
+
+    func togglePlayPause() {
+        record("togglePlayPause")
+    }
+
+    func skipToNextSong() {
+        record("skipToNextSong")
+    }
+
+    func skipToPreviousSong() {
+        record("skipToPreviousSong")
+    }
+
+    func shuffleUpcomingSongs() async {
+        record("shuffleUpcomingSongs")
+    }
+
+    func importSongs() {
+        record("importSongs")
+    }
+
+    func importPlaylist() {
+        record("importPlaylist")
+    }
+
+    func selectAll() {
+        record("selectAll")
+    }
 }
 
 /// Hands out fixed facts and counts the loads.

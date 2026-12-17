@@ -227,6 +227,15 @@ class MainController: UIViewController {
         environment: environment,
     )
 
+    /// File › Import Songs… keeps its picker here while it is open.
+    lazy var audioImportPresenter = AudioImportPresenter(
+        viewController: self,
+        importer: environment.audioFileImporter,
+    )
+
+    /// The menu bar and keyboard commands of this window (`AppDelegate`).
+    private(set) lazy var menuCommands = makeMenuCommandCenter()
+
     // MARK: - Init
 
     init(environment: AppEnvironment) {

@@ -54,6 +54,14 @@ nonisolated enum MenuActionID: String, CaseIterable, Hashable, Sendable {
     case deleteFromLibrary
     case clearPlaylist
     case deletePlaylist
+    // The Mac menu bar and the iPad shortcut list
+    case playPause
+    case nextTrack
+    case previousTrack
+    case shuffleQueue
+    case importSongs
+    case importPlaylist
+    case selectAll
 }
 
 /// The section order every subject follows: play, library, go to, share,
@@ -141,6 +149,9 @@ struct MenuAction {
     let shortTitle: String?
     let symbol: Text
     let isDestructive: Bool
+    /// The key on the Mac menu bar and in the iPad shortcut list
+    /// (`MenuCommands`).
+    let key: MenuKey?
     /// Facts the rules read. A kind not loaded when the menu opens makes
     /// the item pending.
     let needs: Set<FactKind>
@@ -165,6 +176,7 @@ struct MenuAction {
         shortTitle: String? = nil,
         symbol: @escaping Text,
         isDestructive: Bool = false,
+        key: MenuKey? = nil,
         needs: Set<FactKind> = [],
         readsListSongs: Bool = false,
         availability: @escaping Rule,
@@ -180,6 +192,7 @@ struct MenuAction {
         self.shortTitle = shortTitle
         self.symbol = symbol
         self.isDestructive = isDestructive
+        self.key = key
         self.needs = needs
         self.readsListSongs = readsListSongs
         self.availability = availability
@@ -301,6 +314,17 @@ protocol MenuPerforming: AnyObject {
     func removeDuplicates(in id: UUID)
     func clearPlaylist(_ id: UUID)
     func deletePlaylist(_ id: UUID)
+
+    // The menu bar and the keyboard. The player's verbs go to the player.
+
+    func togglePlayPause()
+    func skipToNextSong()
+    func skipToPreviousSong()
+    func shuffleUpcomingSongs() async
+    func importSongs()
+    func importPlaylist()
+    /// Selects every row of the page in Select mode.
+    func selectAll()
 }
 
 /// How a list's songs start.
@@ -321,6 +345,7 @@ enum MenuCatalogue {
         + copyActions
         + fixActions
         + removeActions
+        + commandActions
 
     private static let byID: [MenuActionID: MenuAction] = Dictionary(
         all.map { ($0.id, $0) },

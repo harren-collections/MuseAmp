@@ -54,6 +54,11 @@ extension PlaylistViewController {
         }
     }
 
+    /// Edit › Delete on the menu bar and ⌫ in Select mode.
+    override func deleteSelectionForMenuCommand() {
+        deleteSelectedTapped()
+    }
+
     func deleteSelectedTapped() {
         let playlists = selectedPlaylists()
         guard !playlists.isEmpty else { return }
